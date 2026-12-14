@@ -181,6 +181,16 @@ Route::delete('delete-quiz-result/{id}', [MyitrQuizController::class, 'delete_qu
         Route::delete('/media/delete/{id}', [OfficeEventController::class, 'destroyMedia'])->name('events.media.destroy');
     });
 
+    // Page SEO for myitronline.com (Title / Meta Description / H1 per page)
+    Route::prefix('page-seo')->group(function () {
+        Route::get('/', [\App\Http\Controllers\PageSeoController::class, 'index'])->name('page-seo.index');
+        Route::get('/create', [\App\Http\Controllers\PageSeoController::class, 'create'])->name('page-seo.create');
+        Route::post('/store', [\App\Http\Controllers\PageSeoController::class, 'store'])->name('page-seo.store');
+        Route::get('/edit/{id}', [\App\Http\Controllers\PageSeoController::class, 'edit'])->name('page-seo.edit');
+        Route::post('/update/{id}', [\App\Http\Controllers\PageSeoController::class, 'update'])->name('page-seo.update');
+        Route::delete('/delete/{id}', [\App\Http\Controllers\PageSeoController::class, 'destroy'])->name('page-seo.destroy');
+    });
+
 
 
 

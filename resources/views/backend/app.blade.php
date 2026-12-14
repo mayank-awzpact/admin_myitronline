@@ -177,6 +177,14 @@
 </li>
 
                     <li class="nav-item">
+                        <a href="{{ route('page-seo.index') }}"
+                            class="nav-link {{ request()->routeIs('page-seo.*') ? 'active' : '' }}">
+                            <i class="bi bi-search"></i>
+                            Page SEO
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
                         <a href="{{ route('form16.index') }}"
                             class="nav-link {{ request()->routeIs('form16.index') ? 'active' : '' }}">
                             <i class="bi bi-file-pdf"></i>
